@@ -1,0 +1,14 @@
+== EVIDENCIA E2 · alumno=E012 · repo=santiloc/reservasalud · rama=main · commit=76ce3c0 · hora=2026-12-03T16:50:50Z
+== QUÉ DEMUESTRA: Push directo a main rechazado por el ruleset
+== ORDEN: git push origin main
+
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/santiloc/reservasalud/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+To github.com:santiloc/reservasalud.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'github.com:santiloc/reservasalud.git'
+
+== CÓDIGO DE SALIDA: 1

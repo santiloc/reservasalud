@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E012 · repo=santiloc/reservasalud · rama=main · commit=a6dc444 · hora=2026-12-03T16:50:53Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":28674744,"name":"main protegida","target":"branch","source_type":"Repository","source":"santiloc/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5YW6FQzgG1irg","_links":{"self":{"href":"https://api.github.com/repos/santiloc/reservasalud/rulesets/28674744"},"html":{"href":"https://github.com/santiloc/reservasalud/rules/28674744"}},"created_at":"2026-12-03T17:39:41.221+01:00","updated_at":"2026-12-03T17:39:41.255+01:00"}]
+== CÓDIGO DE SALIDA: 0
