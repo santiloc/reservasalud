@@ -1,0 +1,45 @@
+== EVIDENCIA E12a · alumno=E012 · repo=santiloc/reservasalud · rama=docs/evidencias-gates · commit=2106a0f · hora=2026-12-11T17:20:18Z
+== QUÉ DEMUESTRA: G0: Gitleaks bloquea un secreto
+== ORDEN: git commit -m test: prueba de fuego de G0
+
+[WARNING] Unstaged files detected.
+[INFO] Stashing unstaged files to /home/santiago/.cache/pre-commit/patch1797009618-46485.
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+ruff check...............................................................Passed
+ruff format..............................................................Failed
+- hook id: ruff-format
+- files were modified by this hook
+
+1 file reformatted
+
+Detect hardcoded secrets.................................................Failed
+- hook id: gitleaks
+- exit code: 1
+
+○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     SMS_API_TOKEN="[1;3;mREDACTED[0m
+Secret:      [1;3;mREDACTED[0m
+RuleID:      github-pat
+Entropy:     4.784184
+File:        src/citas_api/token_prueba.py
+Line:        1
+Fingerprint: src/citas_api/token_prueba.py:github-pat:1
+
+[90m6:20PM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m6:20PM[0m [32mINF[0m [1mscanned ~57 bytes (57 bytes) in 31.1ms[0m
+[90m6:20PM[0m [33mWRN[0m [1mleaks found: 1[0m
+
+Contratos de arquitectura (import-linter)................................Passed
+[INFO] Restored changes from /home/santiago/.cache/pre-commit/patch1797009618-46485.
+
+== CÓDIGO DE SALIDA: 1
