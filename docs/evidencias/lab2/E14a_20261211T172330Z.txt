@@ -1,0 +1,19 @@
+== EVIDENCIA E14a · alumno=E012 · repo=santiloc/reservasalud · rama=docs/evidencias-gates · commit=c4db5be · hora=2026-12-11T17:23:30Z
+== QUÉ DEMUESTRA: G1: Semgrep bloquea SQL construido con cadenas
+== ORDEN: bash -c gh run view 48835438883 --log-failed | grep -A3 sql-construida-con-cadenas; gh pr checks 15
+
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3927169Z    ❯❯❱ semgrep.sql-construida-con-cadenas
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3927349Z           ❰❰ Blocking ❱❱
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3927651Z           SQL construido concatenando o formateando cadenas: riesgo de inyección SQL (CWE-89). Pasad los
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3928106Z           valores como parámetros con nombre, p. ej. text("... WHERE telefono = :t") y {"t": telefono}. 
+--
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3930590Z    ❯❯❱ semgrep.sql-construida-con-cadenas
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3930765Z           ❰❰ Blocking ❱❱
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3931044Z           SQL construido concatenando o formateando cadenas: riesgo de inyección SQL (CWE-89). Pasad los
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-11T17:22:30.3931447Z           valores como parámetros con nombre, p. ej. text("... WHERE telefono = :t") y {"t": telefono}. 
+G1 · Build, estilo, arquitectura y pruebas	fail	37s	https://github.com/santiloc/reservasalud/actions/runs/48835438883/job/150160802340	
+G1 · SAST (Semgrep)	fail	25s	https://github.com/santiloc/reservasalud/actions/runs/48835438883/job/150160801780	
+G2 · SonarQube Cloud (Sonar way)	skipping	0	https://github.com/santiloc/reservasalud/actions/runs/48835438883/job/150161253532	
+G1 · SCA (Trivy)	pass	17s	https://github.com/santiloc/reservasalud/actions/runs/48835438883/job/150160802389	
+
+== CÓDIGO DE SALIDA: 1
