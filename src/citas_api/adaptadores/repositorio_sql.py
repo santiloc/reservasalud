@@ -1,7 +1,5 @@
 """Adaptador de persistencia con SQLAlchemy Core sobre PostgreSQL."""
 
-from dataclasses import replace
-
 from sqlalchemy import Engine, text
 
 from citas_api.dominio.modelos import Cita, Profesional
@@ -112,7 +110,16 @@ class RepositorioCitasSQL:
                     "s": cita.estado,
                 },
             ).scalar_one()
-        return replace(cita, id=nuevo_id)
+        return Cita(
+            nuevo_id,
+            cita.profesional,
+            cita.paciente,
+            cita.telefono,
+            cita.especialidad,
+            cita.inicio,
+            cita.fin,
+            cita.estado,
+        )
 
     def obtener(self, cita_id: int) -> Cita | None:
         with self._engine.connect() as conn:
