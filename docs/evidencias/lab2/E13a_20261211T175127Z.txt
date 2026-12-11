@@ -1,0 +1,11 @@
+== EVIDENCIA E13a · alumno=E012 · repo=santiloc/reservasalud · rama=main · commit=4187bf7 · hora=2026-12-11T17:51:27Z
+== QUÉ DEMUESTRA: Gate G3: archivo CODEOWNERS y ruleset main protegida configurados
+== ORDEN: bash -c cat .github/CODEOWNERS && gh api repos/santiloc/reservasalud/rulesets/28674744 --jq "{name,enforcement,rules}"
+
+*                   @santiloc
+/docs/quality/      @santiloc
+/.github/           @santiloc
+/pyproject.toml     @santiloc
+{"enforcement":"active","name":"main protegida","rules":[{"type":"deletion"},{"type":"non_fast_forward"},{"parameters":{"allowed_merge_methods":["merge","squash","rebase"],"dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_extra_approval_for_unattributed_changes":true,"require_last_push_approval":false,"required_approving_review_count":0,"required_review_thread_resolution":false,"required_reviewers":[]},"type":"pull_request"}]}
+
+== CÓDIGO DE SALIDA: 0

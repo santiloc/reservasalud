@@ -1,0 +1,18 @@
+== EVIDENCIA E14b · alumno=E012 · repo=santiloc/reservasalud · rama=main · commit=4187bf7 · hora=2026-12-11T17:51:27Z
+== QUÉ DEMUESTRA: Gate G2: configuración SonarQube Cloud y umbral de calidad activo
+== ORDEN: bash -c cat sonar-project.properties && gh run list --workflow calidad.yml --limit 3
+
+sonar.organization=santiloc
+sonar.projectKey=santiloc_reservasalud
+sonar.projectName=ReservaSalud
+
+sonar.sources=src
+sonar.tests=tests
+sonar.python.version=3.12
+sonar.sourceEncoding=UTF-8
+sonar.python.coverage.reportPaths=coverage.xml
+completed	success	Merge pull request #17 from santiloc/docs/cierre-e15	Calidad	main	push	48838565343	1m36s	2026-12-11T17:38:46Z
+completed	success	docs(evidencias): registrar E15 de cierre Lab 2	Calidad	docs/cierre-e15	pull_request	48838107268	1m21s	2026-12-11T17:36:17Z
+completed	success	Merge pull request #16 from santiloc/docs/evidencias-gates	Calidad	main	push	48837896134	1m44s	2026-12-11T17:35:10Z
+
+== CÓDIGO DE SALIDA: 0

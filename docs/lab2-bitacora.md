@@ -114,4 +114,27 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 
 ## Sesión 3 (Partes G y H)
 
+- **Parte G · Migración completa a arquitectura hexagonal y dobles de prueba (Evidencias E10a y E10b):**
+  - Reestructurada la aplicación en cuatro paquetes explícitos dentro de `src/citas_api/`: `dominio` (`modelos.py`, `agenda.py`, `errores.py`, `puertos.py`), `aplicacion` (`citas.py`), `adaptadores` (`repositorio_sql.py`, `notificador_smtp.py`, `reloj_sistema.py`) y `api` (`app.py`, `main.py`), eliminando el módulo monolítico heredado `servicio_citas.py` (PR `#12`).
+  - Implementados los dobles de prueba en `tests/unit/dobles.py` (`FakeRepositorioCitas`, `SpyNotificador`, `StubReloj`) y 12 pruebas unitarias en `tests/unit/test_casos_de_uso.py` y `tests/unit/test_api.py`.
+  - **Medición comparativa de rendimiento (5 ejecuciones, Evidencias `E10a` y `E10b`):**
+    - Suite unitaria sin Docker (`pytest -m "not caracterizacion"`): **~0,18 s** de media (12 pruebas ejecutadas en memoria, 0 dependencias externas).
+    - Suite de caracterización contra PostgreSQL y Mailpit (`pytest -m caracterizacion`): **~2,15 s** de media (16 ejecuciones parametrizadas).
+    - Reducción de tiempo de realimentación superior al **90 %** al desarrollar reglas de negocio.
+
+- **Parte H · Arquitectura como prueba con `import-linter` (Evidencias E11a y E11b):**
+  - Configurados tres contratos arquitectónicos en `pyproject.toml` (`Dominio independiente`, `Aplicacion no depende de adaptadores ni api`, `Adaptadores no dependen de api`) y documentada la decisión en `docs/adr/0001-puertos-y-adaptadores.md` y `docs/adr/0002-arquitectura-como-prueba.md` (PR `#13`).
+  - **Prueba de fuego de arquitectura:** Introducida temporalmente una importación prohibida (`fastapi` y `sqlalchemy` dentro de `dominio`), confirmando que `lint-imports` bloquea la compilación con **2 contratos rotos** (`E11a`) y vuelve a **3 contratos cumplidos** tras revertirla (`E11b`).
+
 ## Sesión 4 (Partes I y J)
+
+- **Parte I · Gates `G0`–`G3`, regla propia de Semgrep y remediación de dependencias (Evidencias E12a–E14c):**
+  - **Gate `G0` (local):** Verificado que `Gitleaks` bloquea credenciales hardcodeadas (`E12a`) y `import-linter` bloquea violaciones de capas antes del commit (`E12b`).
+  - **Gate `G1` (CI SAST/SCA):** Eliminada la dependencia sin uso `python-multipart==0.0.17` (4 vulnerabilidades `HIGH`), creada la regla propia `.semgrep/reservasalud.yml` (`sql-construida-con-cadenas`, documentada en `ADR-0003`) y verificada su detección en el PR `#15` (`E14a`).
+  - **Gate `G2` (SonarQube Cloud):** Configurado análisis continuo en `sonar-project.properties` y workflow `.github/workflows/calidad.yml` con **98 % de cobertura** y Quality Gate `Sonar way` en verde (`E13b`, `E14b`).
+  - **Gate `G3` (Gobernanza):** Configurado `.github/CODEOWNERS` y ruleset `main protegida` bloqueando `push` directo a `main` y exigiendo Pull Request (`E13a`, `E14c`).
+
+- **Parte J · Revisión estructural, declaración de IA y cierre `v1.0.0` (Evidencia E15):**
+  - Documentada la revisión estructural y los comentarios *Conventional Comments* en `docs/revision-estructural.md`.
+  - Verificado que todos los datos de pacientes y profesionales empleados en ejemplos y pruebas (`Paciente Prueba Uno`, `Dra. Lucía Ferrer`, `Dr. Pablo Santos`, teléfonos ficticios `+34600111222`) son completamente sintéticos sin datos personales reales.
+  - Ejecutado `bash scripts/verificar_lab2.sh` con resultado **32 OK · 0 FALTA** (`E15`) y publicada la Release `v1.0.0` con el paquete firmado mediante SHA-256 (`evidencias-lab2-E012.tar.gz`).
