@@ -1,0 +1,46 @@
+== EVIDENCIA E15 · alumno=E012 · repo=santiloc/reservasalud · rama=main · commit=fb90ec5 · hora=2026-12-11T17:35:23Z
+== QUÉ DEMUESTRA: Verificación final del Lab 2 completa (32 OK)
+== ORDEN: bash scripts/verificar_lab2.sh
+
+== Documentación (Partes C y D)
+  OK     Plan de ACS en versión 0.1
+  OK     Requisitos de calidad medibles (RC-n)
+  OK     ADR escritas: 3
+== Pruebas (Partes E y G)
+  OK     Pruebas de caracterización: 12 funciones
+  OK     Pruebas parametrizadas (EP/BVA)
+  OK     tests/unit/dobles.py
+== Arquitectura (Partes G y H)
+  OK     src/citas_api/dominio/__init__.py
+  OK     src/citas_api/aplicacion/__init__.py
+  OK     src/citas_api/adaptadores/__init__.py
+  OK     src/citas_api/api/__init__.py
+  OK     servicio_citas.py eliminado
+  OK     import-linter ve los paquetes externos
+  OK     lint-imports: contratos cumplidos
+== Gates (Parte I)
+  OK     .pre-commit-config.yaml
+  OK     .semgrep
+  OK     .github/workflows/calidad.yml
+  OK     .github/CODEOWNERS
+  OK     .github/pull_request_template.md
+  OK     .github/dependabot.yml
+  OK     sonar-project.properties
+  OK     sonar-project.properties con vuestras claves
+  OK     Dependencia vulnerable resuelta
+== Declaración de uso de IA (sección 4.5)
+  OK     docs/lab2-ia.md
+  OK     Primera línea obligatoria de la declaración
+  OK     Declaración coherente (0 entradas)
+  OK     Sin archivos de agente
+  OK     Ningún commit con una IA como coautora
+  OK     Sin marcas de texto generado en docs/
+== Evidencias como código (sección 4.6)
+  OK     estudiante.env con vuestro código (LAB=2)
+  OK     docs/evidencias/lab2/INDICE.md
+  OK     Todas las evidencias guardadas (15)
+  OK     Todas las evidencias llevan vuestro código
+
+Resultado: 32 OK · 0 FALTA
+
+== CÓDIGO DE SALIDA: 0
