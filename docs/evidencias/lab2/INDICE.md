@@ -6,3 +6,4 @@
 | E2 | Push directo a main rechazado por el ruleset | [E2_20261203T165050Z.txt](E2_20261203T165050Z.txt) | `76ce3c0` |  |
 | E2b | Ruleset activo en el repositorio | [E2b_20261203T165053Z.txt](E2b_20261203T165053Z.txt) | `a6dc444` |  |
 | E1 | Versiones del equipo | [E1_20261203T165129Z.txt](E1_20261203T165129Z.txt) | `a6dc444` |  |
+| E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261203T170806Z.txt](E3_20261203T170806Z.txt) | `f322160` |  |
