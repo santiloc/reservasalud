@@ -26,3 +26,4 @@
 | E14b | G2: configuración SonarQube Cloud y umbral de calidad activo | [E14b_20261211T175127Z.txt](E14b_20261211T175127Z.txt) | `4187bf7` | https://github.com/santiloc/reservasalud/actions |
 | E14c | G3: bloqueo de push directo a main y obligatoriedad de PR | [E14c_20261211T175128Z.txt](E14c_20261211T175128Z.txt) | `4187bf7` | https://github.com/santiloc/reservasalud/rules/28674744 |
 | E15 | Verificación final del Lab 2 completa (32 OK · 0 FALTA) | [E15_20261211T173523Z.txt](E15_20261211T173523Z.txt) | `fb90ec5` | https://github.com/santiloc/reservasalud/releases/tag/v1.0.0 |
+| E15 | Verificación final del Lab 2 completa (32 OK) | [E15_20261211T181138Z.txt](E15_20261211T181138Z.txt) | `c7969b6` |  |
