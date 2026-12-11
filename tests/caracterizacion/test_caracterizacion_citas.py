@@ -126,7 +126,7 @@ def test_cancelar_cita_inexistente_devuelve_404(cliente):
 
 
 def test_historial_sin_citas_devuelve_lista_vacia(cliente):
-    resp = cliente.get("/pacientes/+34699999999/historial")
+    resp = cliente.get("/citas", params={"telefono": "+34699999999"})
     assert resp.status_code == 200
     assert resp.json() == []
 
