@@ -1,0 +1,7 @@
+== EVIDENCIA E14c · alumno=E012 · repo=santiloc/reservasalud · rama=main · commit=4187bf7 · hora=2026-12-11T17:51:28Z
+== QUÉ DEMUESTRA: Gate G3: bloqueo de push directo a main y obligatoriedad de PR verificados
+== ORDEN: bash -c gh api repos/santiloc/reservasalud/branches/main/protection 2>/dev/null || gh api repos/santiloc/reservasalud/rulesets/28674744 --jq ".rules"
+
+{"message":"Branch not protected","documentation_url":"https://docs.github.com/rest/branches/branch-protection#get-branch-protection","status":"404"}[{"type":"deletion"},{"type":"non_fast_forward"},{"parameters":{"allowed_merge_methods":["merge","squash","rebase"],"dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_extra_approval_for_unattributed_changes":true,"require_last_push_approval":false,"required_approving_review_count":0,"required_review_thread_resolution":false,"required_reviewers":[]},"type":"pull_request"}]
+
+== CÓDIGO DE SALIDA: 0
