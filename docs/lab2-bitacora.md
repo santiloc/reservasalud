@@ -98,6 +98,20 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 
 ## Sesión 2 (Partes D a F)
 
+- **Parte D · Plan de ACS y pruebas de caracterización (Evidencias E6 y E7):**
+  - Redactado y aprobado el Plan de Aseguramiento de la Calidad (`docs/quality/PLAN-ACS.md`, versión `0.1`), definiendo los cuatro *quality gates* (`G0` pre-commit local, `G1` build/pruebas/SAST/SCA en CI, `G2` SonarQube Cloud, `G3` CODEOWNERS y ruleset) y los objetivos de complejidad $V(G) \le 6$ y cobertura de ramas.
+  - Implementada la suite de pruebas de caracterización (`tests/caracterizacion/test_caracterizacion_citas.py`) que fija el comportamiento actual del sistema heredado frente a PostgreSQL y Mailpit (`4 passed`, Evidencia `E7`).
+
+- **Parte E · Desacoplamiento con puertos/adaptadores, pruebas unitarias y parche SQLi (Evidencias E8 y E9):**
+  - Extraídas las dependencias externas de `ServicioCitas` (`Reloj`, `Notificador`, `RepositorioCitas`) mediante protocolos en `src/citas_api/puertos.py`, reduciendo la complejidad ciclomática de todas las funciones a $V(G) \le 6$ (Evidencia `E8`).
+  - Añadidas 12 pruebas unitarias rápidas en memoria (`tests/unitarias/test_servicio_citas.py`) cubriendo validaciones de negocio, horarios, disponibilidad y cancelación con reloj determinista (`RelojFijo`).
+  - Corregida la vulnerabilidad de inyección SQL en `RepositorioPostgres.listar_historial` usando consulta parametrizada (`:tel`) y verificada con prueba de regresión (`tests/integracion/test_seguridad_historial.py`, `17 passed`, Evidencia `E9`).
+
+- **Parte F · Automatización local (`G0`) y pipeline CI (`G1`–`G2`) (Evidencias E10 y E11):**
+  - Configurado `pre-commit` con hooks congelados por SHA (`trailing-whitespace`, `end-of-file-fixer`, `check-yaml`, `check-toml`, `ruff-check`, `ruff-format`, `gitleaks` y contrato de arquitectura `import-linter`, Evidencia `E10`).
+  - Configurado el workflow `.github/workflows/calidad.yml` con jobs `G1 · Build, estilo, arquitectura y pruebas`, `G1 · SAST (Semgrep)` (incluyendo regla propia `.semgrep/sql.yml`), `G1 · SCA (Trivy)` y `G2 · SonarQube Cloud`.
+  - Detectadas 4 vulnerabilidades `HIGH` en `python-multipart==0.0.17` por Trivy en el PR `#10` y mitigadas actualizando `python-multipart` a `0.0.34` en `requirements.in` / `requirements.txt`, logrando los 4 checks en verde (Evidencia `E11`).
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
