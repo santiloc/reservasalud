@@ -1,0 +1,7 @@
+== EVIDENCIA E6 · alumno=E012 · repo=santiloc/reservasalud · rama=docs/plan-acs · commit=7930076 · hora=2026-12-11T15:58:12Z
+== QUÉ DEMUESTRA: Plan de ACS v0.1 aprobado para ReservaSalud
+== ORDEN: ls -la docs/quality/PLAN-ACS.md
+
+-rw-r--r-- 1 santiago santiago 12920 Dec 11 16:57 docs/quality/PLAN-ACS.md
+
+== CÓDIGO DE SALIDA: 0
