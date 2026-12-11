@@ -8,3 +8,4 @@
 | E1 | Versiones del equipo | [E1_20261203T165129Z.txt](E1_20261203T165129Z.txt) | `a6dc444` |  |
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261203T170806Z.txt](E3_20261203T170806Z.txt) | `f322160` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261211T154326Z.txt](E5_20261211T154326Z.txt) | `4db7461` |  |
+| E6 | Plan de ACS v0.1 aprobado para ReservaSalud | [E6_20261211T155812Z.txt](E6_20261211T155812Z.txt) | `7930076` |  |
