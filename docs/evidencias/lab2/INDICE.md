@@ -11,3 +11,4 @@
 | E6 | Plan de ACS v0.1 aprobado para ReservaSalud | [E6_20261211T155812Z.txt](E6_20261211T155812Z.txt) | `7930076` |  |
 | E9 | Corrección de inyección SQL en historial con parámetros enlazados y prueba de seguridad | [E9_20261211T160642Z.txt](E9_20261211T160642Z.txt) | `ab104a3` |  |
 | E10 | Gate G0 (pre-commit y lint-imports) instalado y superado en local | [E10_20261211T161530Z.txt](E10_20261211T161530Z.txt) | `c1c93c4` |  |
+| E11 | Pipeline CI (G1: build/tests/Semgrep/Trivy y G2: SonarQube Cloud) en verde en PR #10 | [E11_20261211T165348Z.txt](E11_20261211T165348Z.txt) | `425e7ec` |  |
