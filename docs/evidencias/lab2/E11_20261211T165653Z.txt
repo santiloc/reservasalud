@@ -1,0 +1,10 @@
+== EVIDENCIA E11 · alumno=E012 · repo=santiloc/reservasalud · rama=docs/cierre-sesion2 · commit=a4055a8 · hora=2026-12-11T16:56:53Z
+== QUÉ DEMUESTRA: Pipeline CI (G1: build/tests/Semgrep/Trivy y G2: SonarQube Cloud) en verde en PR #10
+== ORDEN: gh pr checks 10
+
+G1 · Build, estilo, arquitectura y pruebas	pass	38s	https://github.com/santiloc/reservasalud/actions/runs/48829588440/job/150140043872	
+G1 · SAST (Semgrep)	pass	24s	https://github.com/santiloc/reservasalud/actions/runs/48829588440/job/150140043869	
+G1 · SCA (Trivy)	pass	14s	https://github.com/santiloc/reservasalud/actions/runs/48829588440/job/150140043343	
+G2 · SonarQube Cloud (Sonar way)	pass	49s	https://github.com/santiloc/reservasalud/actions/runs/48829588440/job/150140502261	
+
+== CÓDIGO DE SALIDA: 0
