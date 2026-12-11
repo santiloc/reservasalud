@@ -1,0 +1,7 @@
+rules:
+  - id: reservas-sql-fstring
+    patterns:
+      - pattern: sqlalchemy.text(f"...")
+    message: "Prohibido construir consultas SQL con f-strings; usa parámetros enlazados (:param)."
+    languages: [python]
+    severity: ERROR

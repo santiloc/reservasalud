@@ -1,0 +1,11 @@
+[importlinter]
+root_package = citas_api
+
+[importlinter:contract:dominio-independiente]
+name = El servicio de dominio no depende de la capa HTTP
+type = forbidden
+source_modules =
+    citas_api.servicio_citas
+    citas_api.puertos
+forbidden_modules =
+    citas_api.main
