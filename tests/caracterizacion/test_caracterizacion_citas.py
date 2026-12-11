@@ -2,6 +2,8 @@
 
 from datetime import datetime, timedelta
 
+import pytest
+
 from tests.caracterizacion.conftest import dia_laborable, solicitud
 
 
@@ -90,3 +92,65 @@ def test_cancelar_cita_con_mas_de_24h_envia_sms_y_cambia_estado(cliente, buzon_s
     hist = cliente.get("/pacientes/600999888/citas").json()
     assert len(hist) == 1
     assert hist[0]["estado"] == "cancelada"
+
+
+@pytest.mark.parametrize(
+    "telefono_invalido",
+    ["123", "abcdefghi", "", "600-111-222"],
+)
+def test_reservar_rechaza_telefonos_invalidos_parametrized(cliente, telefono_invalido):
+    inicio = dia_laborable(hora=10, minuto=0)
+    resp = cliente.post(
+        "/citas",
+        json=solicitud(telefono=telefono_invalido, inicio=inicio.isoformat()),
+    )
+    assert resp.status_code in (400, 422)
+
+
+@pytest.mark.parametrize(
+    "hora_fuera",
+    [7, 21],
+)
+def test_reservar_rechaza_horario_fuera_de_consulta_bva(cliente, hora_fuera):
+    inicio = dia_laborable(hora=hora_fuera, minuto=0)
+    resp = cliente.post(
+        "/citas",
+        json=solicitud(inicio=inicio.isoformat()),
+    )
+    assert resp.status_code in (400, 422)
+
+
+def test_cancelar_cita_inexistente_devuelve_404(cliente):
+    resp = cliente.delete("/citas/999999")
+    assert resp.status_code == 404
+
+
+def test_historial_sin_citas_devuelve_lista_vacia(cliente):
+    resp = cliente.get("/pacientes/+34699999999/historial")
+    assert resp.status_code == 200
+    assert resp.json() == []
+
+
+def test_reservar_en_fin_de_semana_rechazado(cliente):
+    sabado = dia_laborable(hora=10, minuto=0)
+    while sabado.weekday() != 5:
+        sabado += timedelta(days=1)
+    resp = cliente.post(
+        "/citas",
+        json=solicitud(inicio=sabado.isoformat()),
+    )
+    assert resp.status_code in (400, 422)
+
+
+def test_reservar_distinta_especialidad_misma_hora_permitido(cliente):
+    inicio = dia_laborable(hora=12, minuto=0)
+    r1 = cliente.post(
+        "/citas",
+        json=solicitud(especialidad="dermatologia", inicio=inicio.isoformat()),
+    )
+    r2 = cliente.post(
+        "/citas",
+        json=solicitud(especialidad="cardiologia", inicio=inicio.isoformat()),
+    )
+    assert r1.status_code == 201
+    assert r2.status_code == 201

@@ -122,3 +122,12 @@ Las métricas de línea base medidas en la rama `main` (commit `4db7461`, Parte 
 - **Frecuencia de revisión:** El Plan de ACS se revisa al finalizar cada hito o sesión de laboratorio (pasando de `v0.1` en la Parte D a `v0.2` al cierre del Lab 2) y tras cualquier incidente de seguridad o fallo recurrente en los *Quality Gates*.
 - **Aprobación:** Todo cambio sobre `docs/plan-acs.md` se tramita obligatoriamente mediante Pull Request con descripción justificada, aprobado por el responsable de ACS/revisor par y fusionado mediante *Squash and merge*.
 - **Historial y trazabilidad:** El registro histórico de versiones queda reflejado en la tabla de control de cabecera de este documento, en el historial de PR de GitHub y en las entradas de `docs/lab2-bitacora.md`.
+
+## Requisitos de calidad medibles (RC-n)
+
+- **RC-1 (Fiabilidad / Corrección funcional):** El 100 % de las pruebas de caracterización (≥ 12 casos) y unitarias deben pasar antes de fusionar cualquier Pull Request en `main`.
+- **RC-2 (Mantenibilidad / Cobertura):** La cobertura de pruebas sobre código nuevo en SonarQube Cloud debe ser ≥ 80 % y la deuda técnica nueva debe mantener calificación `A` (`new_reliability_rating = 1`, `new_maintainability_rating = 1`).
+- **RC-3 (Seguridad / SAST y Secretos):** 0 vulnerabilidades `HIGH`/`CRITICAL` en Trivy, 0 hallazgos bloqueantes en Semgrep (incluida la regla propia `sql-construida-con-cadenas`) y 0 secretos filtrados en `Gitleaks`.
+- **RC-4 (Arquitectura):** 3 de 3 contratos de `import-linter` cumplidos (`0 broken`), garantizando que `citas_api.dominio` no importa frameworks ni infraestructura.
+- **RC-5 (Rendimiento de pruebas unitarias):** La suite unitaria (`pytest -m "not caracterizacion"`) debe ejecutarse en menos de 2 segundos sin dependencias externas (Docker/BD/SMTP).
+- **RC-6 (Gobernanza y trazabilidad):** Toda fusión en `main` requiere pasar los 4 checks obligatorios (`G1` y `G2`) y revisión de `CODEOWNERS` (`G3`).
