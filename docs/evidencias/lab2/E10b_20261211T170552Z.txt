@@ -1,0 +1,29 @@
+== EVIDENCIA E10b · alumno=E012 · repo=santiloc/reservasalud · rama=refactor/puertos-adaptadores · commit=75b045d · hora=2026-12-11T17:05:52Z
+== QUÉ DEMUESTRA: Pruebas unitarias en verde con Docker parado
+== ORDEN: bash -c docker ps --format "{{.Names}}"; pytest -m "not caracterizacion" -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/santiago/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/santiago/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 18 items / 6 deselected / 12 selected
+
+tests/unit/test_api.py::test_api_traduce_cita_no_encontrada_a_404 PASSED [  8%]
+tests/unit/test_api.py::test_api_traduce_datos_no_validos_a_422 PASSED   [ 16%]
+tests/unit/test_casos_de_uso.py::test_reserva_asigna_primer_profesional_libre_y_notifica PASSED [ 25%]
+tests/unit/test_casos_de_uso.py::test_segunda_reserva_a_la_misma_hora_va_al_siguiente PASSED [ 33%]
+tests/unit/test_casos_de_uso.py::test_sin_profesionales_libres_lanza_error_sin_sms PASSED [ 41%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_inexistente_lanza_404 PASSED [ 50%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_pasada_lanza_error PASSED [ 58%]
+tests/unit/test_casos_de_uso.py::test_cancelar_regla_24_horas_valores_limite[antelacion0-True] PASSED [ 66%]
+tests/unit/test_casos_de_uso.py::test_cancelar_regla_24_horas_valores_limite[antelacion1-True] PASSED [ 75%]
+tests/unit/test_casos_de_uso.py::test_cancelar_regla_24_horas_valores_limite[antelacion2-False] PASSED [ 83%]
+tests/unit/test_casos_de_uso.py::test_consultar_historial_normaliza_telefono PASSED [ 91%]
+tests/unit/test_casos_de_uso.py::test_validacion_datos_no_validos PASSED [100%]
+
+======================= 12 passed, 6 deselected in 0.47s =======================
+
+== CÓDIGO DE SALIDA: 0

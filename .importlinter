@@ -1,11 +1,39 @@
 [importlinter]
-root_package = citas_api
+root_packages =
+    citas_api
+include_external_packages = True
 
-[importlinter:contract:dominio-independiente]
-name = El servicio de dominio no depende de la capa HTTP
+[importlinter:contract:capas]
+name = Capas: api > adaptadores > aplicacion > dominio
+type = layers
+layers =
+    citas_api.api
+    citas_api.adaptadores
+    citas_api.aplicacion
+    citas_api.dominio
+
+[importlinter:contract:dominio_puro]
+name = El dominio no conoce frameworks ni infraestructura
 type = forbidden
 source_modules =
-    citas_api.servicio_citas
-    citas_api.puertos
+    citas_api.dominio
 forbidden_modules =
-    citas_api.main
+    fastapi
+    starlette
+    pydantic
+    sqlalchemy
+    psycopg
+    smtplib
+    httpx
+
+[importlinter:contract:aplicacion_puertos]
+name = Los casos de uso solo hablan con puertos, no con tecnología
+type = forbidden
+source_modules =
+    citas_api.aplicacion
+forbidden_modules =
+    fastapi
+    starlette
+    sqlalchemy
+    psycopg
+    smtplib

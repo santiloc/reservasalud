@@ -15,3 +15,7 @@
 | E10 | Gate G0 (pre-commit y lint-imports) instalado y superado en local | [E10_20261211T161530Z.txt](E10_20261211T161530Z.txt) | `c1c93c4` | https://github.com/santiloc/reservasalud/pull/10 |
 | E11 | Pipeline CI (G1: build/tests/Semgrep/Trivy y G2: SonarQube Cloud) en verde en PR #10 | [E11_20261211T165300Z.txt](E11_20261211T165300Z.txt) | `61b5cf8` | https://github.com/santiloc/reservasalud/pull/10 |
 | E11 | Pipeline CI (G1: build/tests/Semgrep/Trivy y G2: SonarQube Cloud) en verde en PR #10 | [E11_20261211T165653Z.txt](E11_20261211T165653Z.txt) | `a4055a8` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261211T170436Z.txt](E9_20261211T170436Z.txt) | `da738e3` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261211T170534Z.txt](E9_20261211T170534Z.txt) | `afc9506` |  |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261211T170536Z.txt](E10a_20261211T170536Z.txt) | `75b045d` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261211T170552Z.txt](E10b_20261211T170552Z.txt) | `75b045d` |  |
