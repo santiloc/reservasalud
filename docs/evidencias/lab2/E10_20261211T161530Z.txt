@@ -1,0 +1,16 @@
+== EVIDENCIA E10 · alumno=E012 · repo=santiloc/reservasalud · rama=ci/automatizacion-y-gates · commit=c1c93c4 · hora=2026-12-11T16:15:30Z
+== QUÉ DEMUESTRA: Gate G0 (pre-commit y lint-imports) instalado y superado en local
+== ORDEN: pre-commit run --all-files
+
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...............................................................Passed
+check toml...............................................................Passed
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+Detect hardcoded secrets.................................................Passed
+Contratos de arquitectura (import-linter)................................Passed
+
+== CÓDIGO DE SALIDA: 0
