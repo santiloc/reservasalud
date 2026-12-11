@@ -9,3 +9,4 @@
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261203T170806Z.txt](E3_20261203T170806Z.txt) | `f322160` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261211T154326Z.txt](E5_20261211T154326Z.txt) | `4db7461` |  |
 | E6 | Plan de ACS v0.1 aprobado para ReservaSalud | [E6_20261211T155812Z.txt](E6_20261211T155812Z.txt) | `7930076` |  |
+| E9 | Corrección de inyección SQL en historial con parámetros enlazados y prueba de seguridad | [E9_20261211T160642Z.txt](E9_20261211T160642Z.txt) | `ab104a3` |  |
