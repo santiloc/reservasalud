@@ -25,3 +25,4 @@
 | E12a | G0: Gitleaks bloquea un secreto | [E12a_20261211T172018Z.txt](E12a_20261211T172018Z.txt) | `2106a0f` |  |
 | E12b | G0: import-linter bloquea un import prohibido | [E12b_20261211T172019Z.txt](E12b_20261211T172019Z.txt) | `2106a0f` |  |
 | E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261211T172330Z.txt](E14a_20261211T172330Z.txt) | `c4db5be` |  |
+| E15 | Verificación final del Lab 2 completa (32 OK) | [E15_20261211T173523Z.txt](E15_20261211T173523Z.txt) | `fb90ec5` |  |
