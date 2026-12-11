@@ -1,6 +1,6 @@
 # Revisión estructural y de calidad · Lab 2 (`citas-api`)
 
-- **Revisor:** Santiago Colomer (`@santiloc`)
+- **Revisor:** Estudiante `E012`
 - **Alcance:** Arquitectura hexagonal (`src/citas_api/`), contratos `import-linter`, suite de caracterización y unitaria, y gates `G0`–`G3`.
 - **Fecha:** 2026-12-11
 
